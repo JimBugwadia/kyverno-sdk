@@ -1,8 +1,8 @@
 package compiler
 
 import (
-	"github.com/google/cel-go/cel"
-	"github.com/google/cel-go/ext"
+	"cel.dev/cel-go/cel"
+	"cel.dev/cel-go/ext"
 	"k8s.io/apiserver/pkg/cel/library"
 )
 
@@ -15,7 +15,7 @@ func DefaultEnvOptions() []cel.EnvOption {
 		// register common libs
 		cel.OptionalTypes(),
 		ext.Bindings(),
-		ext.Encoders(),
+		ext.Encoders(ext.EncodersVersion(1)),
 		ext.Lists(),
 		ext.Math(),
 		ext.Protos(),

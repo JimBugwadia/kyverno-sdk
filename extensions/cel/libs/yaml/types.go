@@ -1,7 +1,7 @@
 package yaml
 
 import (
-	"github.com/google/cel-go/common/types"
+	"cel.dev/cel-go/common/types"
 	"sigs.k8s.io/yaml"
 )
 

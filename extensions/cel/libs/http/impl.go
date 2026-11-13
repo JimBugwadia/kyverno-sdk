@@ -1,8 +1,8 @@
 package http
 
 import (
-	"github.com/google/cel-go/common/types"
-	"github.com/google/cel-go/common/types/ref"
+	"cel.dev/cel-go/common/types"
+	"cel.dev/cel-go/common/types/ref"
 	"github.com/kyverno/sdk/extensions/cel/utils"
 	"google.golang.org/protobuf/types/known/structpb"
 )
@@ -77,6 +77,8 @@ func (c *impl) http_client_string(request, caBundle ref.Val) ref.Val {
 		if err != nil {
 			return types.NewErr("request failed: %v", err)
 		}
-		return c.NativeToValue(caRequest)
+		// cel.dev/cel-go only adapts registered native types, so wrap the
+		// derived client in the registered Context type.
+		return c.NativeToValue(Context{caRequest})
 	}
 }

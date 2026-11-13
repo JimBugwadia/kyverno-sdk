@@ -1,8 +1,8 @@
 package utils
 
 import (
-	"github.com/google/cel-go/common/types"
-	"github.com/google/cel-go/common/types/ref"
+	"cel.dev/cel-go/common/types"
+	"cel.dev/cel-go/common/types/ref"
 )
 
 func GetArg[T any](args []ref.Val, index int) (T, ref.Val) {

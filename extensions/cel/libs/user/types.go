@@ -1,6 +1,6 @@
 package user
 
-import "github.com/google/cel-go/common/types"
+import "cel.dev/cel-go/common/types"
 
 var ServiceAccountType = types.NewObjectType("user.ServiceAccount")
 

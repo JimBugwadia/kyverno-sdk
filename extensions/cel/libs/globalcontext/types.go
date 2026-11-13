@@ -1,7 +1,7 @@
 package globalcontext
 
 import (
-	"github.com/google/cel-go/common/types"
+	"cel.dev/cel-go/common/types"
 )
 
 var ContextType = types.NewOpaqueType("globalcontext.Context")

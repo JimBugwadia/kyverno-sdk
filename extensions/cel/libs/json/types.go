@@ -3,7 +3,7 @@ package json
 import (
 	"encoding/json"
 
-	"github.com/google/cel-go/common/types"
+	"cel.dev/cel-go/common/types"
 )
 
 var JsonType = types.NewOpaqueType("json.Json")

@@ -14,9 +14,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/google/cel-go/cel"
-	"github.com/google/cel-go/common/types"
-	"github.com/google/cel-go/common/types/ref"
+	"cel.dev/cel-go/cel"
+	"cel.dev/cel-go/common/types"
+	"cel.dev/cel-go/common/types/ref"
 	"github.com/kyverno/sdk/extensions/cel/compiler"
 	"github.com/stretchr/testify/assert"
 	"k8s.io/apimachinery/pkg/util/version"
@@ -333,7 +333,7 @@ func Test_impl_http_client_string(t *testing.T) {
 		"pem": pemExample,
 	})
 	assert.NoError(t, err)
-	reqProvider := out.Value().(*contextImpl)
+	reqProvider := out.Value().(Context).ContextInterface.(*contextImpl)
 	assert.NotNil(t, reqProvider)
 }
 
